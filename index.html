@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Family films and music</title>
+<style>
+  :root { --bg:#F7F4EE; --ink:#1F2A33; --muted:#3F4A55; --accent:#0F766E; --line:#E3DED3; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 480px; margin: 0 auto; padding: 28px 20px 48px; display:flex; flex-direction:column; gap:20px; }
+  .eyebrow { font-size:14px; font-weight:600; color:var(--accent); letter-spacing:.04em; }
+  h1 { margin:0; font-size:34px; line-height:1.1; font-weight:800; }
+  h2 { margin:0; font-size:22px; font-weight:800; }
+  p { margin:0; font-size:18px; line-height:1.4; }
+  .lead { color:var(--muted); }
+  .tabs { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .tab { font:inherit; font-size:18px; font-weight:800; padding:14px; border-radius:12px; cursor:pointer; background:#fff; color:var(--ink); border:2px solid #8A8578; }
+  .tab[aria-pressed="true"] { background:var(--ink); color:#fff; border-color:var(--ink); }
+  .card { background:#fff; border:2px solid var(--line); border-radius:16px; padding:20px; display:flex; flex-direction:column; gap:12px; }
+  .head { display:flex; align-items:center; gap:12px; }
+  .num { width:44px; height:44px; border-radius:50%; background:var(--accent); color:#fff; font-size:22px; font-weight:800; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+  .btn { display:block; text-align:center; background:var(--accent); color:#fff; font-size:20px; font-weight:800; text-decoration:none; padding:16px; border-radius:12px; }
+  .note { background:#FFF4D6; color:#5C4300; border-radius:10px; padding:12px 14px; font-size:16px; line-height:1.4; }
+  .done { background:var(--accent); color:#fff; border-radius:16px; padding:20px; display:flex; flex-direction:column; gap:8px; }
+  .stuck { border:2px dashed #8A8578; border-radius:16px; padding:20px; display:flex; flex-direction:column; gap:6px; }
+  .stuck h2 { font-size:20px; }
+  [hidden] { display:none !important; }
+  a:focus-visible, button:focus-visible { outline:3px solid #1F2A33; outline-offset:3px; }
+</style>
+</head>
+<body>
+<main>
+  <header style="display:flex;flex-direction:column;gap:8px">
+    <div class="eyebrow">FAMILY HOME SERVER</div>
+    <h1>Films and music, from anywhere</h1>
+    <p class="lead">Follow these 5 steps, one at a time. Do each one before moving to the next.</p>
+  </header>
+
+  <section aria-labelledby="phone-q" style="display:flex;flex-direction:column;gap:8px">
+    <div id="phone-q" style="font-size:16px;font-weight:600">What phone do you have?</div>
+    <div class="tabs">
+      <button type="button" class="tab" id="tab-android" aria-pressed="true">Android</button>
+      <button type="button" class="tab" id="tab-iphone" aria-pressed="false">iPhone</button>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="s1">
+    <div class="head"><div class="num" aria-hidden="true">1</div><h2 id="s1">Install Tailscale</h2></div>
+    <p>This free app connects your phone safely to the home server.</p>
+    <a class="btn android-only" href="https://play.google.com/store/apps/details?id=com.tailscale.ipn" rel="noopener">Open Google Play</a>
+    <a class="btn iphone-only" href="https://apps.apple.com/app/id1470499037" rel="noopener" hidden>Open the App Store</a>
+  </section>
+
+  <section class="card" aria-labelledby="s2">
+    <div class="head"><div class="num" aria-hidden="true">2</div><h2 id="s2">Sign in to Tailscale</h2></div>
+    <p>Open Tailscale and sign in with the email address your invite was sent to. Keep it switched on.</p>
+    <div class="note">Use the same email as the invite, or it will not work.</div>
+  </section>
+
+  <section class="card" aria-labelledby="s3">
+    <div class="head"><div class="num" aria-hidden="true">3</div><h2 id="s3">Install Jellyfin</h2></div>
+    <p>This is the app where you watch films and TV.</p>
+    <a class="btn android-only" href="https://play.google.com/store/apps/details?id=org.jellyfin.mobile" rel="noopener">Open Google Play</a>
+    <a class="btn iphone-only" href="https://apps.apple.com/app/jellyfin-mobile/id1480192618" rel="noopener" hidden>Open the App Store</a>
+  </section>
+
+  <section class="card" aria-labelledby="s4">
+    <div class="head"><div class="num" aria-hidden="true">4</div><h2 id="s4">Add the server</h2></div>
+    <p>Open Jellyfin. When it asks for the server address, type in the address from the message I sent you.</p>
+  </section>
+
+  <section class="card" aria-labelledby="s5">
+    <div class="head"><div class="num" aria-hidden="true">5</div><h2 id="s5">Sign in</h2></div>
+    <p>Type the username and password from the same message. Then pick a film and press play.</p>
+  </section>
+
+  <section class="done">
+    <h2>Next time</h2>
+    <p>Check Tailscale is switched on, then open Jellyfin.</p>
+  </section>
+
+  <section class="stuck">
+    <h2>Stuck?</h2>
+    <p class="lead">Message or ring Jared. Tell him which step number you are on.</p>
+  </section>
+</main>
+
+<script>
+(function () {
+  var ua = navigator.userAgent || "";
+  var isApple = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  var tabA = document.getElementById("tab-android");
+  var tabI = document.getElementById("tab-iphone");
+  function show(device) {
+    var android = device === "android";
+    tabA.setAttribute("aria-pressed", android ? "true" : "false");
+    tabI.setAttribute("aria-pressed", android ? "false" : "true");
+    var a = document.querySelectorAll(".android-only");
+    var i = document.querySelectorAll(".iphone-only");
+    for (var n = 0; n < a.length; n++) a[n].hidden = !android;
+    for (var m = 0; m < i.length; m++) i[m].hidden = android;
+  }
+  tabA.addEventListener("click", function () { show("android"); });
+  tabI.addEventListener("click", function () { show("iphone"); });
+  show(isApple ? "iphone" : "android");
+})();
+</script>
+</body>
+</html>
